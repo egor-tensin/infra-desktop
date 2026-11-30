@@ -1,0 +1,19 @@
+- name: Download & install package
+  block:
+    - name: Download package
+      ansible.builtin.get_url:
+        dest: /tmp
+        url: |
+          https://github.com/sotavpn/sotavpn-app/releases/latest/download/sota-connect-linux-x64.pkg.tar.zst
+        mode: '0644'
+
+    - name: Upgrade package
+      become: true
+      community.general.pacman:
+        name: /tmp/sota-connect-linux-x64.pkg.tar.zst
+        state: latest
+  always:
+    - name: Remove /tmp package
+      ansible.builtin.file:
+        name: /tmp/sota-connect-linux-x64.pkg.tar.zst
+        state: absent

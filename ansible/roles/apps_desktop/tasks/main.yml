@@ -3,6 +3,7 @@
     - mpv
     - celluloid
     - ristretto
+    - sota
     - zathura
   loop_control:
     loop_var: apps_desktop_app
