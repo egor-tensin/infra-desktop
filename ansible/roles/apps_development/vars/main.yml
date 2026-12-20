@@ -21,6 +21,8 @@ apps_development_packages:
   - ninja
   - perf
   - pyenv
+  - python
+  - python-docs
   - rbenv
   - ruby-build
   - strace
