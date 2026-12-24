@@ -1,3 +1,5 @@
+vulkan_gpu_vendor: intel
+
 # It's a "server", so running always:
 docker_enable_service: true
 power_management_is_server: true

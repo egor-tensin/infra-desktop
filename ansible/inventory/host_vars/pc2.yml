@@ -1,3 +1,5 @@
+vulkan_gpu_vendor: nvidia
+
 wireguard_private_key: '{{ pc2.wg.private_key }}'
 wireguard_addr4: '{{ wireguard_prefix4 }}.19/24'
 wireguard_addr6: '{{ wireguard_prefix6 }}.19/48'

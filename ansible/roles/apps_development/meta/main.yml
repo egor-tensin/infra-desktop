@@ -10,3 +10,4 @@ dependencies:
     vars:
       docker_add_to_group: true
       docker_logging_driver: local
+  - role: tensin.infra.vulkan

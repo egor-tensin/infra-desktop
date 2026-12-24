@@ -1,3 +1,5 @@
+vulkan_gpu_vendor: amd
+
 wireguard_private_key: '{{ laptop3.wg.private_key }}'
 wireguard_addr4: '{{ wireguard_prefix4 }}.21/24'
 wireguard_addr6: '{{ wireguard_prefix6 }}.21/48'
