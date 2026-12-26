@@ -1,0 +1,20 @@
+# Initially, I used zathura as my PDF viewer; but it's kinda hack-ish and lame
+# anyway; I want my PDF viewer to be as boring and user-friendly as possible.
+# For now, I'm settling for this Gnome-related viewer Papers; only because it,
+# as I'm writing this, doesn't pull half of the rest of Gnome with it.
+# TODO: check once in a while if it pulls half of Gnome, as some of Gnome apps
+# do.
+
+- name: Install Papers
+  become: true
+  ansible.builtin.package:
+    name: papers
+    state: present
+
+- name: Configure MIME associations
+  ansible.builtin.import_role:
+    name: tensin.infra.mime
+  vars:
+    # This app has a sane list of supported MIME types; I'm particularly
+    # interested in PDF not being opened by my browser, obviously.
+    mime_app: org.gnome.Papers

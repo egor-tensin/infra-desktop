@@ -2,6 +2,7 @@
   loop:
     - mpv
     - celluloid
+    - papers
     - ristretto
     - sota
   loop_control:
