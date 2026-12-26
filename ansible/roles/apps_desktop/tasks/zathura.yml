@@ -1,6 +1,6 @@
-- name: Install zathura
+- name: Remove zathura
   become: true
-  ansible.builtin.package:
+  community.general.pacman:
     name:
       - zathura
       - zathura-cb
@@ -9,20 +9,17 @@
       # Not sure what these do, but libmupdf requires at least one of these:
       - tesseract-data-eng
       - tesseract-data-rus
-    state: present
+    state: absent
+    remove_nosave: true
+    extra_args: --recursive
 
-- name: Configure zathura
-  tensin.infra.template:
-    src: zathura/zathurarc.j2
-    dest: ~/.config/zathura/zathurarc
-    owner: '{{ ansible_user }}'
-    group: '{{ ansible_user }}'
-    mode: '0600'
+- name: Remove zathura config
+  ansible.builtin.file:
+    path: ~/.config/zathura/
+    state: absent
 
-- name: Configure MIME types
-  ansible.builtin.import_role:
-    name: tensin.infra.mime
-  vars:
-    mime_app: org.pwmt.zathura
-    mime_types:
-      - application/pdf
+- name: Remove zathura MIME types
+  ansible.builtin.lineinfile:
+    path: ~/.config/mimeapps.list
+    search_string: org.pwmt.zathura
+    state: absent
